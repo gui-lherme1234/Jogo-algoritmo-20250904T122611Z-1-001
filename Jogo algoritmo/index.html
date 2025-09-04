@@ -15,7 +15,7 @@
 }
 
 h1 {
-    font-size: 4rem;
+    font-size: 30px;
     font-weight: 900;
     margin: 0 0 30px 0;
     color: #bbf200;
@@ -41,7 +41,7 @@ h3 {
     justify-content: center;
     align-items: center;
     padding: 20px;
-    font-size: 3rem;
+    font-size: 30px;
     font-weight: 900;
     color: black;
     text-align: center;
@@ -49,9 +49,12 @@ h3 {
 
 #options-container {
     display: flex;
-    flex-direction: column;
-    width: 300px;
-    gap: 20px;
+    flex-direction: row; /* alinhado em linha */
+    justify-content: center; /* centraliza horizontalmente */
+    gap: 15px; /* espaço entre os botões */
+    flex-wrap: wrap; /* permite quebrar linha se necessário */
+    width: 100%;
+    max-width: 900px; /* limite máximo de largura */
 }
 
 #options-container button.option {
@@ -61,12 +64,14 @@ h3 {
     box-shadow:
       3px 3px 5px #111,
       inset 0 5px 10px #fefefe;
-    padding: 15px 25px;
-    font-size: 1.8rem;
+    padding: 10px 15px; /* reduzido para caber melhor */
+    font-size: 15px; /* fonte menor */
     font-weight: 900;
     cursor: pointer;
     color: black;
-    text-align: left;
+    text-align: center; /* texto centralizado */
+    min-width: 180px; /* largura mínima */
+    flex: 1 1 180px; /* flexibilidade para responsividade */
     transition: all 0.3s ease;
 }
 
