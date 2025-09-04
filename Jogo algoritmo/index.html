@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jogo de Perguntas e Respostas - Ciclo da Água</title>
+</head>
+<style>
+ body {
+    background-color: black;
+    color: #bbf200; /* verde neon para o título */
+    font-family: 'Arial Black', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    margin: 0 0 30px 0;
+    color: #bbf200;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h3 {
+    display: none; /* Esconder o subtítulo para ficar igual a imagem */
+}
+
+#question-container {
+    background: linear-gradient(to bottom, #ffffff, #e8e8e8);
+    border: 3px solid #bbf200;
+    border-radius: 15px 0 15px 15px;
+    box-shadow:
+      3px 3px 0 #bbf200,
+      inset 0 10px 20px #f0f0f0;
+    width: 450px;
+    height: 180px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-size: 3rem;
+    font-weight: 900;
+    color: black;
+    text-align: center;
+}
+
+#options-container {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    gap: 20px;
+}
+
+#options-container button.option {
+    background: linear-gradient(to bottom, #fff, #ddd);
+    border: 3px solid #bbb;
+    border-radius: 15px;
+    box-shadow:
+      3px 3px 5px #111,
+      inset 0 5px 10px #fefefe;
+    padding: 15px 25px;
+    font-size: 1.8rem;
+    font-weight: 900;
+    cursor: pointer;
+    color: black;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+#options-container button.option:hover {
+    background: #bbf200;
+    color: black;
+    border-color: #99cc00;
+    box-shadow:
+      0 0 15px #bbf200,
+      inset 0 5px 10px #d9ff66;
+}
+
+</style>
+<body>
+    <h1>Teste seu conhecimento sobre o Ciclo da Água</h1>
+    <h3>Responda ao quiz e aprenda mais sobre o ciclo da água!</h3>
+    <div id="question-container">
+        <p id="question"></p>
+    </div>
+    <div id="options-container">
+        <button class="option"></button>
+        <button class="option"></button>
+        <button class="option"></button>
+        <button class="option"></button>
+    </div>
+
+    <script>
+        let certo = 0;
+        let erro = 0;
+
+        const questions = [
+            {
+                question: "1) O que é o ciclo da água?",
+                options: [
+                    "Movimento contínuo da água na Terra",
+                    "Uma receita para fazer água",
+                    "Um tipo de planta aquática",
+                    "Um fenômeno exclusivo do oceano"
+                ],
+                answer: "Movimento contínuo da água na Terra"
+            },
+            {
+                question: "2) Qual é o estado físico da água na forma de nuvem?",
+                options: [
+                    "Sólido",
+                    "Líquido",
+                    "Gasoso",
+                    "Plasma"
+                ],
+                answer: "Gasoso"
+            },
+            {
+                question: "3) Como se chama o processo em que a água vira vapor?",
+                options: [
+                    "Condensação",
+                    "Evaporação",
+                    "Precipitação",
+                    "Infiltração"
+                ],
+                answer: "Evaporação"
+            },
+            {
+                question: "4) O que acontece com a água da chuva quando ela atinge o solo?",
+                options: [
+                    "Evapora imediatamente",
+                    "Infiltra no solo ou forma rios e lagos",
+                    "Desaparece",
+                    "Vira gelo instantaneamente"
+                ],
+                answer: "Infiltra no solo ou forma rios e lagos"
+            },
+            {
+                question: "5) Qual é o principal responsável por aquecer a água e iniciar o ciclo?",
+                options: [
+                    "O vento",
+                    "O Sol",
+                    "A Lua",
+                    "As plantas"
+                ],
+                answer: "O Sol"
+            },
+            {
+                question: "6) A evaporação transforma a água em qual estado?",
+                options: [
+                    "Líquido",
+                    "Sólido",
+                    "Gasoso",
+                    "Plasma"
+                ],
+                answer: "Gasoso"
+            },
+            {
+                question: "7) Como se chama o processo em que o vapor de água vira gotas?",
+                options: [
+                    "Precipitação",
+                    "Evaporação",
+                    "Condensação",
+                    "Transpiração"
+                ],
+                answer: "Condensação"
+            },
+            {
+                question: "8) Qual é o nome do processo que forma a chuva?",
+                options: [
+                    "Evaporação",
+                    "Condensação",
+                    "Precipitação",
+                    "Sublimação"
+                ],
+                answer: "Precipitação"
+            },
+            {
+                question: "9) A água do mar evapora?",
+                options: [
+                    "Sim, sim",
+                    "Não, nunca",
+                    "Só no inverno",
+                    "Só em rios"
+                ],
+                answer: "Sim, sim"
+            },
+            {
+                question: "10) O ciclo da água acontece uma única vez ou se repete?",
+                options: [
+                    "Acontece só uma vez",
+                    "Se repete constantemente",
+                    "Acontece só no verão",
+                    "Acontece só no inverno"
+                ],
+                answer: "Se repete constantemente"
+            },
+            {
+                question: "11) Qual é o nome do processo em que a água se infiltra no solo?",
+                options: [
+                    "Infiltração",
+                    "Evaporação",
+                    "Condensação",
+                    "Transpiração"
+                ],
+                answer: "Infiltração"
+            },
+            {
+                question: "12) O que é a transpiração nas plantas?",
+                options: [
+                    "A absorção de água pelas raízes",
+                    "A liberação de vapor de água pelas folhas",
+                    "A fotossíntese",
+                    "A queda das folhas"
+                ],
+                answer: "A liberação de vapor de água pelas folhas"
+            },
+            {
+                question: "13) Como os rios e lagos participam do ciclo da água?",
+                options: [
+                    "Eles evaporam água para a atmosfera",
+                    "Eles congelam a água permanentemente",
+                    "Eles impedem o ciclo da água",
+                    "Eles absorvem toda a água"
+                ],
+                answer: "Eles evaporam água para a atmosfera"
+            },
+            {
+                question: "14) A água pode voltar para a atmosfera depois de ser absorvida pelo solo?",
+                options: [
+                    "Sim, pela transpiração e evaporação",
+                    "Não, ela fica no solo para sempre",
+                    "Só em forma de gelo",
+                    "Só durante a chuva"
+                ],
+                answer: "Sim, pela transpiração e evaporação"
+            },
+            {
+                question: "15) O que são aquíferos?",
+                options: [
+                    "Grandes depósitos de água subterrânea",
+                    "Rios na superfície",
+                    "Lagos congelados",
+                    "Nuvens de tempestade"
+                ],
+                answer: "Grandes depósitos de água subterrânea"
+            },
+            {
+                question: "16) O que forma a neve ou o granizo?",
+                options: [
+                    "Condensação",
+                    "Precipitação na forma sólida",
+                    "Evaporação",
+                    "Transpiração"
+                ],
+                answer: "Precipitação na forma sólida"
+            },
+            {
+                question: "17) Como as montanhas influenciam o ciclo da água?",
+                options: [
+                    "Elas bloqueiam o vento",
+                    "Elas ajudam a formar nuvens e precipitação",
+                    "Elas impedem a formação de rios",
+                    "Não têm influência"
+                ],
+                answer: "Elas ajudam a formar nuvens e precipitação"
+            },
+            {
+                question: "18) A poluição pode afetar o ciclo da água?",
+                options: [
+                    "Sim, contaminando a água e o ar",
+                    "Não, o ciclo é imune",
+                    "Só afeta os rios",
+                    "Só afeta os oceanos"
+                ],
+                answer: "Sim, contaminando a água e o ar"
+            },
+            {
+                question: "19) Qual é o papel das florestas no ciclo da água?",
+                options: [
+                    "Elas absorvem água e liberam vapor para o ar",
+                    "Elas bloqueiam a chuva",
+                    "Elas secam o solo",
+                    "Não têm papel"
+                ],
+                answer: "Elas absorvem água e liberam vapor para o ar"
+            },
+            {
+                question: "20) O ciclo da água pode acontecer sem o Sol?",
+                options: [
+                    "Sim, acontece mesmo sem o Sol",
+                    "Não, o Sol é essencial para o ciclo",
+                    "Só acontece à noite",
+                    "Só acontece no inverno"
+                ],
+                answer: "Não, o Sol é essencial para o ciclo"
+            },
+            {
+                question: "21) Como o ciclo da água contribui para a regulação do clima?",
+                options: [
+                    "Distribuindo calor e umidade pelo planeta",
+                    "Fazendo chover sempre no mesmo lugar",
+                    "Parando as tempestades",
+                    "Esquentando as montanhas"
+                ],
+                answer: "Distribuindo calor e umidade pelo planeta"
+            },
+            {
+                question: "22) Qual é a diferença entre evaporação e transpiração?",
+                options: [
+                    "Evaporação é da água no solo, transpiração é das plantas",
+                    "Não há diferença",
+                    "Evaporação é só em oceanos",
+                    "Transpiração é da água no solo"
+                ],
+                answer: "Evaporação é da água no solo, transpiração é das plantas"
+            },
+            {
+                question: "23) O que é a sublimação no ciclo da água?",
+                options: [
+                    "Passagem direta do gelo para vapor",
+                    "Formação de nuvens",
+                    "Queda de chuva congelada",
+                    "Absorção de água pelas raízes"
+                ],
+                answer: "Passagem direta do gelo para vapor"
+            },
+            {
+                question: "24) Como o ciclo da água influencia o nível dos oceanos?",
+                options: [
+                    "Controla a quantidade de água que evapora e precipita",
+                    "Não influencia os oceanos",
+                    "Só aumenta o nível dos rios",
+                    "Só diminui a água dos lagos"
+                ],
+                answer: "Controla a quantidade de água que evapora e precipita"
+            },
+            {
+                question: "25) Qual é a importância da condensação para a formação das nuvens?",
+                options: [
+                    "Transforma vapor em gotas de água",
+                    "Evapora a água do mar",
+                    "Faz a água infiltrar no solo",
+                    "Absorve a água das plantas"
+                ],
+                answer: "Transforma vapor em gotas de água"
+            },
+            {
+                question: "26) Por que a água doce é considerada um recurso limitado, mesmo com o ciclo da água?",
+                options: [
+                    "Porque está disponível em pequena quantidade para consumo",
+                    "Porque nunca chove",
+                    "Porque a água doce evapora rápido",
+                    "Porque o ciclo da água é lento"
+                ],
+                answer: "Porque está disponível em pequena quantidade para consumo"
+            },
+            {
+                question: "27) Como a urbanização pode alterar o ciclo da água?",
+                options: [
+                    "Aumentando o escoamento superficial e reduzindo infiltração",
+                    "Não altera em nada",
+                    "Diminuindo a chuva",
+                    "Eliminando a evaporação"
+                ],
+                answer: "Aumentando o escoamento superficial e reduzindo infiltração"
+            },
+            {
+                question: "28) O que é o escoamento superficial e qual sua importância?",
+                options: [
+                    "Água que corre pela superfície e alimenta rios e lagos",
+                    "Água que evapora das plantas",
+                    "Água que fica retida no solo",
+                    "Vapor que sobe para formar nuvens"
+                ],
+                answer: "Água que corre pela superfície e alimenta rios e lagos"
+            },
+            {
+                question: "29) O ciclo da água ocorre também em outros planetas?",
+                options: [
+                    "Na Terra é mais comum, mas pode ocorrer em outros planetas",
+                    "Só na Terra",
+                    "Só na Lua",
+                    "Em todos os planetas do sistema solar"
+                ],
+                answer: "Na Terra é mais comum, mas pode ocorrer em outros planetas"
+            },
+            {
+                question: "30) Explique como o ciclo da água é um exemplo de sistema fechado na Terra.",
+                options: [
+                    "A água circula, mas não sai nem entra no planeta",
+                    "A água some e reaparece do nada",
+                    "A água é criada pelo Sol",
+                    "A água evapora e não volta mais"
+                ],
+                answer: "A água circula, mas não sai nem entra no planeta"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+
+        const questionElement = document.getElementById("question");
+        const optionButtons = document.querySelectorAll(".option");
+
+        function startGame() {
+            currentQuestionIndex = 0;
+            certo = 0;
+            erro = 0;
+            showQuestion(currentQuestionIndex);
+        }
+
+        function showQuestion(index) {
+            const question = questions[index];
+            questionElement.innerText = question.question;
+
+            for (let i = 0; i < optionButtons.length; i++) {
+                optionButtons[i].innerText = question.options[i];
+                optionButtons[i].onclick = checkAnswer;
+            }
+        }
+
+        function checkAnswer(event) {
+            const selectedOption = event.target.innerText;
+            const correctAnswer = questions[currentQuestionIndex].answer;
+
+            if (selectedOption === correctAnswer) {
+                alert("Resposta correta!");
+                certo++;
+            } else {
+                alert("Resposta incorreta. A resposta correta é: " + correctAnswer);
+                erro++;
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                showQuestion(currentQuestionIndex);
+            } else {
+                alert("Fim do jogo!");
+                alert("Você acertou " + certo + " questões");
+                alert("Você errou " + erro + " questões");
+            }
+        }
+
+        startGame();
+    </script>
+</body>
+</html>
